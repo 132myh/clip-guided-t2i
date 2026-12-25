@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clip-guided-t2i"
+version = "0.2.0"
+description = "Modular CLIP-guided text-to-image generation, editing, sketch conditioning, and evaluation toolkit."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "diffusers>=0.30.0",
+    "transformers>=4.44.0",
+    "accelerate>=0.33.0",
+    "huggingface_hub>=0.24.0",
+    "open_clip_torch>=2.26.0",
+    "gradio>=4.44.0",
+    "lpips>=0.1.4",
+    "PyYAML>=6.0",
+    "Pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "tqdm>=4.66.0",
+    "scipy>=1.11.0",
+    "safetensors>=0.4.3",
+    "einops>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+clip-t2i = "infer:main"
+
+[tool.setuptools]
+py-modules = ["infer", "app"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/*.py" = ["E402"]
+"tests/*.py" = ["E402"]

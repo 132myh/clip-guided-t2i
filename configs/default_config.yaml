@@ -1,0 +1,79 @@
+# Default local project root (override with env vars CLIP_T2I_ROOT / CLIP_T2I_RESULTS_DIR).
+project_root: "."
+results_dir: "results"
+seed: 42
+
+models:
+  vqgan_primary: "amused/amused-256"
+  vqgan_primary_subfolder: "vqvae"
+  vqgan_primary_range: "zero_to_one"
+  vqgan_fallback: "CompVis/ldm-text2im-large-256"
+  vqgan_fallback_subfolder: "vqvae"
+  vqgan_fallback_range: "minus_one_to_one"
+  sd_primary: "stable-diffusion-v1-5/stable-diffusion-v1-5"
+  sd_fallback: "sd-legacy/stable-diffusion-v1-5"
+  sdxl_turbo: "stabilityai/sdxl-turbo"
+  controlnet_scribble: "lllyasviel/sd-controlnet-scribble"
+
+clip_guidance:
+  primary_backbone: "ViT-B-32"
+  primary_pretrained: "openai"
+  ensemble_backbones:
+    - ["ViT-B-32", "openai"]
+    - ["ViT-B-16", "openai"]
+  default_loss: "spherical"
+  num_cutouts: 16
+  tv_weight: 0.002
+  range_weight: 0.05
+  neg_weight: 0.3
+
+evaluator:
+  clip_backbone: "ViT-L-14"
+  clip_pretrained: "openai"
+  # Optional local override (or set env var CLIP_T2I_AESTHETIC_WEIGHTS).
+  aesthetic_weights_path: null
+  # Preferred HuggingFace Hub download (respects HF_ENDPOINT mirror automatically).
+  aesthetic_weights_hf_repo: "ttj/sac-logos-ava1-l14-linearMSE"
+  aesthetic_weights_hf_filename: "sac+logos+ava1-l14-linearMSE.pth"
+  aesthetic_weights_urls:
+    - "https://huggingface.co/ttj/sac-logos-ava1-l14-linearMSE/resolve/main/sac+logos+ava1-l14-linearMSE.pth"
+    - "https://github.com/christophschuhmann/improved-aesthetic-predictor/raw/main/sac+logos+ava1-l14-linearMSE.pth"
+  # Human preference metric (PickScore). Off by default to keep T4 VRAM lean.
+  enable_pickscore: false
+  pickscore_model: "yuvalkirstain/PickScore_v1"
+  pickscore_processor: "laion/CLIP-ViT-H-14-laion2B-s32B-b79K"
+
+generation_defaults:
+  vqgan_clip:
+    size: 256
+    steps: 200
+    lr: 0.15
+    num_cutouts: 16
+  clip_guided_ddim:
+    size: 384
+    steps: 40
+    clip_guidance_scale: 12.0
+    clip_guidance_scale_pure: 28.0
+    cfg_scale_pure: 0.0
+    cfg_scale_hybrid: 5.0
+    num_cutouts: 8
+  latent_diffusion:
+    size: 512
+    steps: 30
+    cfg_scale: 7.5
+    rerank_n: 1
+  sdxl_turbo:
+    size: 512
+    steps: 4
+    cfg_scale: 0.0
+  local_editor:
+    size: 512
+    steps: 35
+    strength: 0.95
+    cfg_scale: 9.0
+    feather_radius: 8
+  sketch_generator:
+    size: 512
+    steps: 30
+    cfg_scale: 7.5
+    controlnet_conditioning_scale: 0.9

@@ -1,0 +1,66 @@
+{
+  "device": "cuda",
+  "runs": [
+    {
+      "model": "VQGAN+CLIP",
+      "latency_sec": 26.7665,
+      "peak_vram_gb": 2.5804,
+      "clip_score": 68.805,
+      "raw_clip_cosine": 0.2752,
+      "aesthetic_score": 4.537,
+      "judge_backbone": "ViT-L-14",
+      "aesthetic_mode": "laion_mlp_v2"
+    },
+    {
+      "model": "CLIP-Guided DDIM (pure_clip)",
+      "latency_sec": 18.6784,
+      "peak_vram_gb": 6.0344,
+      "clip_score": 33.613,
+      "raw_clip_cosine": 0.1345,
+      "aesthetic_score": 4.457,
+      "judge_backbone": "ViT-L-14",
+      "aesthetic_mode": "laion_mlp_v2"
+    },
+    {
+      "model": "CLIP-Guided DDIM (hybrid)",
+      "latency_sec": 20.1859,
+      "peak_vram_gb": 6.0344,
+      "clip_score": 70.826,
+      "raw_clip_cosine": 0.2833,
+      "aesthetic_score": 5.491,
+      "judge_backbone": "ViT-L-14",
+      "aesthetic_mode": "laion_mlp_v2"
+    },
+    {
+      "model": "Latent Diffusion (SD v1.5)",
+      "latency_sec": 4.3731,
+      "peak_vram_gb": 2.6219,
+      "clip_score": 69.43,
+      "raw_clip_cosine": 0.2777,
+      "aesthetic_score": 5.798,
+      "judge_backbone": "ViT-L-14",
+      "aesthetic_mode": "laion_mlp_v2"
+    },
+    {
+      "model": "Blended Latent Diffusion Editor",
+      "latency_sec": 6.6034,
+      "peak_vram_gb": 2.9564,
+      "orig_clip_to_edit_prompt": 17.758,
+      "edited_clip_to_edit_prompt": 51.243,
+      "clip_score_gain": 33.485,
+      "aesthetic_score": 5.583,
+      "unmasked_lpips": 0.00826,
+      "orig_prompt": "a red vintage sports car parked beside a sunlit ocean cliff, detailed photography"
+    },
+    {
+      "model": "ControlNet-Scribble (Text + Sketch)",
+      "latency_sec": 6.168,
+      "peak_vram_gb": 3.3384,
+      "clip_score": 61.511,
+      "raw_clip_cosine": 0.246,
+      "aesthetic_score": 5.664,
+      "judge_backbone": "ViT-L-14",
+      "aesthetic_mode": "laion_mlp_v2"
+    }
+  ]
+}

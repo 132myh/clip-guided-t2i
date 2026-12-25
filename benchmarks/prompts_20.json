@@ -1,0 +1,201 @@
+{
+  "benchmark_prompts": [
+    {
+      "id": "P01",
+      "category": "photorealistic",
+      "short_prompt": "a golden retriever in autumn leaves",
+      "prompt": "a happy golden retriever sitting in crisp autumn maple leaves at golden hour, shallow depth of field, warm natural sunlight, 85mm photography",
+      "seed": 101
+    },
+    {
+      "id": "P02",
+      "category": "photorealistic",
+      "short_prompt": "a misty mountain lake at sunrise",
+      "prompt": "a tranquil alpine lake surrounded by snow-capped peaks at sunrise, soft morning mist rising over mirror-like water, national geographic landscape photography",
+      "seed": 102
+    },
+    {
+      "id": "P03",
+      "category": "photorealistic",
+      "short_prompt": "a cozy coffee cup on a wooden table",
+      "prompt": "a steaming ceramic cup of latte art on a rustic oak cafe table next to a rainy window, warm tungsten bokeh lighting, macro photography",
+      "seed": 103
+    },
+    {
+      "id": "P04",
+      "category": "photorealistic",
+      "short_prompt": "an astronaut walking on mars",
+      "prompt": "an astronaut in a dusty white spacesuit walking across red martian canyon rocks under a pale butterscotch sky, crisp shadows, documentary photography",
+      "seed": 104
+    },
+    {
+      "id": "P05",
+      "category": "photorealistic",
+      "short_prompt": "a vintage red tram in lisbon",
+      "prompt": "a classic yellow and red vintage tram climbing a cobblestone street in Lisbon during late afternoon, sunlit pastel facades, street photography",
+      "seed": 105
+    },
+    {
+      "id": "P06",
+      "category": "artistic",
+      "short_prompt": "starry lighthouse by the ocean",
+      "prompt": "a solitary stone lighthouse perched on dramatic ocean cliffs under a swirling starry night sky, thick impasto oil painting in the style of Vincent van Gogh",
+      "seed": 201
+    },
+    {
+      "id": "P07",
+      "category": "artistic",
+      "short_prompt": "cyberpunk street in the rain",
+      "prompt": "a neon-drenched cyberpunk alleyway in heavy midnight rain with glowing kanji signs reflecting on wet asphalt, cinematic concept art, teal and magenta palette",
+      "seed": 202
+    },
+    {
+      "id": "P08",
+      "category": "artistic",
+      "short_prompt": "chinese ink painting of bamboo",
+      "prompt": "traditional Chinese ink wash painting of misty mountain peaks and slender bamboo stalks on textured rice paper, minimalist sumi-e brushwork",
+      "seed": 203
+    },
+    {
+      "id": "P09",
+      "category": "artistic",
+      "short_prompt": "watercolor botanical greenhouse",
+      "prompt": "a sunlit Victorian glasshouse filled with blooming orchids and ferns, delicate architectural watercolor illustration with soft ink linework",
+      "seed": 204
+    },
+    {
+      "id": "P10",
+      "category": "artistic",
+      "short_prompt": "ukiyo-e wave and mount fuji",
+      "prompt": "a dramatic woodblock print of crashing turquoise ocean waves framing snow-dusted Mount Fuji at dawn, traditional Japanese ukiyo-e style",
+      "seed": 205
+    },
+    {
+      "id": "P11",
+      "category": "spatial_composition",
+      "short_prompt": "red apple beside a blue mug",
+      "prompt": "a glossy red apple resting on the left side of a white marble counter beside a cobalt blue ceramic mug on the right, clean studio lighting",
+      "seed": 301
+    },
+    {
+      "id": "P12",
+      "category": "spatial_composition",
+      "short_prompt": "cat on top of stacked books",
+      "prompt": "a ginger tabby cat sleeping peacefully on top of a neat stack of vintage hardcover books next to a brass desk lamp",
+      "seed": 302
+    },
+    {
+      "id": "P13",
+      "category": "spatial_composition",
+      "short_prompt": "wooden bridge over a forest stream",
+      "prompt": "an arched wooden footbridge spanning across a crystal clear forest stream flanked by mossy boulders and tall pine trees",
+      "seed": 303
+    },
+    {
+      "id": "P14",
+      "category": "spatial_composition",
+      "short_prompt": "three glass spheres on sand",
+      "prompt": "three translucent glass spheres arranged in a triangle on smooth desert sand dunes casting crisp refracted light patterns",
+      "seed": 304
+    },
+    {
+      "id": "P15",
+      "category": "spatial_composition",
+      "short_prompt": "yellow bicycle against a brick wall",
+      "prompt": "a bright yellow vintage bicycle leaning against a weathered red brick wall beneath a flowering ivy window",
+      "seed": 305
+    },
+    {
+      "id": "P16",
+      "category": "abstract_surreal",
+      "short_prompt": "floating islands with waterfalls",
+      "prompt": "ethereal floating sky islands covered in emerald forests with silver waterfalls cascading into glowing pink clouds at twilight, surreal fantasy art",
+      "seed": 401
+    },
+    {
+      "id": "P17",
+      "category": "abstract_surreal",
+      "short_prompt": "a crystal library in outer space",
+      "prompt": "an infinite spiral library carved out of iridescent crystal floating inside a colorful cosmic nebula, volumetric starlight, surreal architecture",
+      "seed": 402
+    },
+    {
+      "id": "P18",
+      "category": "abstract_surreal",
+      "short_prompt": "clockwork butterfly made of brass",
+      "prompt": "an intricate mechanical butterfly crafted from polished brass gears and stained glass wings hovering over glowing bioluminescent flowers",
+      "seed": 403
+    },
+    {
+      "id": "P19",
+      "category": "abstract_surreal",
+      "short_prompt": "geometric bauhaus waves",
+      "prompt": "abstract geometric composition of interlocking terracotta, navy, and ochre arcs inspired by Bauhaus modernism, clean textured matte canvas",
+      "seed": 404
+    },
+    {
+      "id": "P20",
+      "category": "abstract_surreal",
+      "short_prompt": "melting hourglass in a desert",
+      "prompt": "a giant surrealist glass hourglass filled with glowing stardust resting in a twilight desert beneath a crescent moon, Salvador Dali inspired",
+      "seed": 405
+    }
+  ],
+  "ablation_subset_ids": ["P01", "P06", "P07", "P11", "P13", "P16"],
+  "editing_cases": [
+    {
+      "id": "E01",
+      "base_prompt": "a vintage red sports car parked on an empty coastal highway at sunset, photorealistic",
+      "edit_prompt": "a sleek metallic blue classic convertible car parked on an empty coastal highway at sunset, photorealistic",
+      "mask_region": "center_box",
+      "seed": 501
+    },
+    {
+      "id": "E02",
+      "base_prompt": "a wooden cottage in a green meadow under a clear blue daytime sky, detailed photography",
+      "edit_prompt": "a dramatic starry aurora borealis night sky glowing above a quiet landscape, detailed photography",
+      "mask_region": "top_half",
+      "seed": 502
+    },
+    {
+      "id": "E03",
+      "base_prompt": "a fluffy white cat sitting on a minimalist beige sofa in a sunlit living room",
+      "edit_prompt": "a small golden corgi puppy sitting on a minimalist beige sofa in a sunlit living room",
+      "mask_region": "center_box",
+      "seed": 503
+    },
+    {
+      "id": "E04",
+      "base_prompt": "a quiet stone plaza in front of a historic European cathedral with dry paving stones",
+      "edit_prompt": "a tranquil reflecting water pool covering the foreground plaza with crisp architectural reflections",
+      "mask_region": "bottom_half",
+      "seed": 504
+    }
+  ],
+  "sketch_cases": [
+    {
+      "id": "S01",
+      "prompt": "a charming Scandinavian timber cabin with warm glowing windows in a snowy pine forest, golden hour photography",
+      "sketch_type": "house",
+      "seed": 601
+    },
+    {
+      "id": "S02",
+      "prompt": "an expressive watercolor portrait of a curious British Shorthair cat with bright amber eyes",
+      "sketch_type": "cat",
+      "seed": 602
+    },
+    {
+      "id": "S03",
+      "prompt": "majestic snow-capped mountain peaks illuminated by a glowing rising sun over a calm valley, epic landscape",
+      "sketch_type": "mountain_sun",
+      "seed": 603
+    },
+    {
+      "id": "S04",
+      "prompt": "a classic wooden sailboat gliding across turquoise Mediterranean waters under crisp white clouds, oil painting",
+      "sketch_type": "sailboat",
+      "seed": 604
+    }
+  ]
+}
